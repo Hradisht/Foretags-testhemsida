@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kundvagn</title>
+    <link rel="stylesheet" type="text/css" href="Kundvagn.css" />
+    <style>
+        .cart-item {
+          margin: 10px 0;
+        }
+        .remove-btn {
+      margin-left: 10px;
+      color: red;
+      cursor: pointer;
+    }
+      </style>
+</head>
+<ul>
+    <li><a href="Huvudsida.html">Home</a></li>
+    <li><a href="Affär.html">Support US!</a></li>
+    <li><a href="Om oss.html">Learn</a></li>
+    <li><a href="Kundvagn.html">Acquisitions</a></li>
+
+  </ul>
+<body>
+    <h1>Your Cart</h1>
+  <div id="cart-container"></div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || {};
+    const container = document.getElementById("cart-container");
+
+    function renderCart() {
+      container.innerHTML = "";
+
+      if (Object.keys(cart).length === 0) {
+        container.textContent = "Your cart is empty.";
+        return;
+      }
+
+      for (const [productName, quantity] of Object.entries(cart)) {
+        const item = document.createElement("div");
+        item.classList.add("cart-item");
+
+        item.innerHTML = `
+          ${productName} - Quantity: ${quantity}
+          <span class="remove-btn" data-name="${productName}">[Remove]</span>
+        `;
+
+        container.appendChild(item);
+      }
+    }
+
+    container.addEventListener("click", (e) => {
+      if (e.target.classList.contains("remove-btn")) {
+        const name = e.target.getAttribute("data-name");
+        delete cart[name];
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>
